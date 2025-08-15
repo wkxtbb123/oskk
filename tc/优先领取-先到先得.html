@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空投</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 26.6666vw;
+        }
+
+        .wrapper {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #content {
+            overflow-y: auto;
+            font-size: .14rem;
+            padding: .15rem .14rem;
+            box-sizing: border-box;
+        }
+
+        .content-title {
+            height: .45rem;
+            line-height: .45rem;
+            padding-left: .15rem;
+            background-color: #FAFAFA;
+            margin: .15rem 0;
+        }
+
+        .content-box {
+            /* height: 4.05rem; */
+            padding: .14rem 0rem 0;
+            margin-bottom: .25rem;
+            border: .01rem solid #0DA769;
+            border-radius: .06rem;
+            box-sizing: border-box
+        }
+
+        .content-head {
+            height: .42rem;
+            display: flex;
+            padding: 0 .27rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-head-left {
+            width: 1.41rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-head-icon {
+            width: .42rem;
+        }
+
+        .content-head-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .content-head-title {
+            font-size: .17rem;
+            color: #060001;
+        }
+
+        .content-head-stitle {
+            font-size: .12rem;
+            color: #BDBDBD;
+        }
+
+        .content-head-right {
+            width: .5rem;
+            height: .2rem;
+            border-radius: .04rem;
+            line-height: .2rem;
+            text-align: center;
+            font-size: .12rem;
+            color: #19A26B;
+            background-color: #E9F8F3;
+        }
+
+        .content-body {
+            padding: .10rem 0 0;
+        }
+
+        .content-body-item {
+            margin-top: .10rem;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 .27rem;
+        }
+
+        .key {
+            font-size: .15rem;
+            color: #7B7B7B;
+        }
+
+        .value {
+            font-size: 15px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .content-body-stage>.key {
+            text-decoration: underline dotted #7B7B7B;
+            text-underline-offset: .08rem;
+        }
+
+        .content-body-value-box {
+            width: 3.45rem;
+        }
+
+        .content-body-value {
+            width: 3rem;
+            /* height: 1.35rem; */
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(123, 123, 123, .1);
+            margin: .19rem auto 0;
+        }
+
+        .value-dot {
+            width: .15rem;
+            height: .15rem;
+        }
+
+        .content-body-value-content {
+            /* width: 2.77rem; */
+            width: 3rem;
+            /* height: 1.24rem; */
+            background-color: #F5F5F5;
+            border-radius: 5px;
+            margin-bottom: .12rem;
+        }
+
+        .value-content-item {
+            margin: 0 .15rem;
+        }
+
+        .value-content-top {
+            width: .68rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .value-content-icon {
+            width: .1rem;
+        }
+
+        .value-content-title {
+            font-size: .12rem;
+            color: #7B7B7B;
+        }
+
+
+        .value-content-body-time {
+            font-size: .15rem;
+            color: #7B7B7B;
+        }
+
+        .value-content-body-integral-box {
+            width: .76rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .value-content-body-total-integral {
+            color: #7B7B7B;
+        }
+
+        .total-integral-check {
+            width: .14rem;
+            height: .14rem;
+        }
+
+        .value-content-top {
+            margin-top: .15rem;
+        }
+
+        .value-content-body {
+            margin-top: .12rem;
+            margin-bottom: .15rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .value-content-tip {
+            font-size: .15rem;
+            margin-bottom: .2rem;
+        }
+
+        .value-content-body-total-integral {
+            text-decoration: underline dotted #7B7B7B;
+            text-underline-offset: .08rem;
+        }
+
+        .value-content-line {
+            height: .005rem;
+            background-color: rgba(123, 123, 123, .1);
+            margin: .15rem 0 .11rem;
+            font-weight: bold;
+        }
+
+        .content-btn {
+            width: 2.96rem;
+            height: .41rem;
+            background-color: #FEF2C2;
+            line-height: .41rem;
+            text-align: center;
+            margin: .18rem auto .25rem;
+            font-size: 17px;
+            color: #AFB1B4;
+        }
+
+        .stop-top {
+            color: #000000;
+            background-color: #F5F5F5;
+        }
+
+        .stop-btn {
+            background-color: #DDDDDD;
+        }
+
+        .stop-border {
+            border: .01rem solid #DDDDDD;
+        }
+
+        .refresh {
+            display: flex;
+            justify-content: center;
+
+        }
+
+        .loading {
+            display: none;
+            width: 15px;
+            height: 15px;
+            border: 2px solid #dedede;
+            border-top-color: #666;
+            border-radius: 50%;
+            animation: loading .5s infinite linear;
+        }
+
+        @keyframes loading {
+
+            /* 0%{
+                    transform: rotate(0deg);
+                } */
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .content-body-value-box2 {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: center;
+            width: .15rem;
+        }
+
+        .value-dot1 {
+            margin-bottom: -0.02rem;
+        }
+
+        .value-dot2 {
+            margin-top: -0.02rem;
+        }
+
+        .value-line {
+            width: .03rem;
+            height: .93rem;
+            background-color: #000000;
+        }
+
+        .content-body-value-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-body-value-content2 {
+            background-color: #FDF8E5;
+        }
+
+        .content-body-value-content2 .value-content-title {
+            color: #D4A003;
+        }
+
+        .value-content-body-integral-box2 {
+            margin-left: .15rem;
+            width: .76rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-body-value-content2 .value-content-body-time {
+            margin: 0 .15rem .18rem;
+            color: #000000;
+        }
+
+        .content-body-value-content2 .value-content-body-total-integral {
+            color: #000000;
+        }
+
+        content-body-value-content2 .value-content-body-time {
+            color: #000000;
+        }
+
+        .content-body-value-content-box .content-body-value-content {
+            width: 2.77rem;
+        }
+
+        .content-body-value:first-of-type {
+            border-bottom: none
+        }
+
+        .content-btn-start {
+            width: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: .15rem auto .21rem;
+        }
+
+        .content-btn-num-box {
+            height: .29rem;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .rate-chart {
+            width: 1.25rem;
+            height: .06rem;
+            background-color: #FDF8E5;
+        }
+
+        .rate-tip-box {
+            width: 1.25rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .rate-tip-text {
+            font-size: .12rem;
+        }
+
+        .rate-tip-refresh {
+            width: .14rem;
+            height: .13rem;
+            margin-left: .07rem;
+        }
+
+        .content-btn-click {
+            width: 1.32rem;
+            height: .41rem;
+            line-height: .41rem;
+            text-align: center;
+            border-radius: .08rem;
+            background-color: #FCD434;
+            font-size: .17rem;
+        }
+
+        /* 领取弹窗 */
+        .get-dialog {
+            display: none;
+            font-size: .14rem;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99;
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, .3);
+        }
+
+        .dialog-content {
+            width: 3rem;
+            height: 3.78rem;
+            background-color: #FFFFFF;
+            padding: .24rem;
+            border-radius: .18rem;
+            box-sizing: border-box;
+        }
+
+        .dialog-title {
+            margin-top: .04rem;
+            font-size: .18rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .dialog-stitle {
+            font-size: .15rem;
+            margin-top: .17rem;
+        }
+
+        .dialog-detail-box {
+            margin-top: .11rem;
+            height: 1rem;
+        }
+
+        .dialog-min-box,
+        .dialog-cost-box,
+        .dialog-account-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: .12rem;
+        }
+
+        .dialog-key {
+            font-size: .12rem;
+            color: #7B7B7B;
+        }
+
+        .dialog-account-value {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+        }
+
+        .account-id {
+            font-size: .12rem;
+            color: #7B7B7B;
+        }
+
+        .dialog-tip-box {
+            /* width: 2.48rem; */
+            width: 2.12rem;
+            height: .46rem;
+            margin: .23rem auto 0;
+            background-color: #FAFAFA;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            border-radius: .07rem;
+            padding-right: .36rem;
+        }
+
+        .dialog-tip-icon {
+            margin: .06rem;
+            width: .13rem;
+            height: .13rem;
+            margin-right: .07rem;
+        }
+
+        .dialog-tip {
+            font-size: .12rem;
+            color: #7B7B7B;
+        }
+
+        .dialog-foot {
+            margin-top: .25rem;
+            width: 2.49rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close {
+            width: 1.16rem;
+            height: .41rem;
+            line-height: .41rem;
+            text-align: center;
+            border-radius: .08rem;
+            font-size: .17rem;
+            background-color: #EDEDED;
+        }
+
+        .confirm {
+            width: 1.16rem;
+            height: .41rem;
+            line-height: .41rem;
+            text-align: center;
+            border-radius: .08rem;
+            font-size: .17rem;
+            background-color: #FCD434;
+        }
+
+        /* 安全验证弹窗 */
+        .error-dialog {
+            display: none;
+            font-size: .14rem;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99;
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, .3);
+        }
+
+        .error-content {
+            width: 3.44rem;
+            height: 4.11rem;
+            background-color: #FFFFFF;
+            padding: .19rem .19rem 0;
+            border-radius: .18rem;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 安全验证成功领取失败弹窗 领取没有接口调用 用不到此窗口-->
+    <div class="error-dialog">
+        <div class="error-content">
+            <img src="" alt="关闭" class="error-warning">
+            <div class="error-title">错误</div>
+            <div class="error-stitle">目前领取用户过多，请稍后再重试</div>
+            <div class="error-confirm">确定</div>
+        </div>
+    </div>
+
+    <!-- 领取弹窗 -->
+    <div class="get-dialog">
+        <div class="dialog-content">
+            <div class="dialog-title">查看领取的代币</div>
+            <div class="dialog-stitle">参与活动时，将从您的总积分中扣除AIpha积分。</div>
+            <div class="dialog-detail-box">
+                <div class="dialog-min-box">
+                    <div class="dialog-min-key dialog-key">我的AIpha积分</div>
+                    <div class="dialog-min-value dialog-value">224积分</div>
+                </div>
+                <div class="dialog-cost-box">
+                    <div class="dialog-cost-key dialog-key">所需积分</div>
+                    <div class="dialog-cost-value dialog-value">15积分</div>
+                </div>
+                <div class="dialog-account-box">
+                    <div class="dialog-account-key dialog-key">领取至</div>
+                    <div class="dialog-account-value dialog-value">
+                        <div class="account-name">AIpha账户</div>
+                        <div class="account-id">UID:1116928233</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-tip-box">
+                <img src="./images/tip.png" alt="提示" class="dialog-tip-icon">
+                <div class="dialog-tip">可在明天的积分明细中查看今天的AIpha积分消耗情况</div>
+            </div>
+            <div class="dialog-foot">
+                <div class="close">取消</div>
+                <div class="confirm">确认</div>
+            </div>
+        </div>
+    </div>
+    <!-- 列表数据 -->
+    <div class="wrapper">
+        <div id="content">
+            <div class="refresh">
+                <div class="loading"></div>
+            </div>
+            <div class="content-title">UID:1115487688</div>
+
+            <div class="content-box">
+                <div class="content-head">
+                    <div class="content-head-left">
+                        <img src="./images/logo1.png" alt="图标" class="content-head-icon">
+                        <div class="content-head-box">
+                            <span class="content-head-title">NAORIS</span>
+                            <span class="content-head-stitle">Naoris Protocol</span>
+                        </div>
+                    </div>
+                    <div class="content-head-right">
+                        进行中
+                    </div>
+                </div>
+                <div class="content-body">
+                    <div class="content-body-num content-body-item">
+                        <div class="key">领取数量</div>
+                        <div class="value">500 NAORIS</div>
+                    </div>
+                    <div class="content-body-integral content-body-item">
+                        <div class="key">所需积分</div>
+                        <div class="value">15积分</div>
+                    </div>
+                    <div class="content-body-stage content-body-item">
+                        <div class="key">空投阶段</div>
+                        <div class="value"></div>
+                    </div>
+                    <div class="content-body-value-box">
+                        <div class="content-body-value">
+                            <div class="content-body-value-box content-body-value-box2">
+                                <img src="./images/rectangle.png" alt="矩形" class="value-dot1 value-dot">
+                                <div class="value-line"></div>
+                                <img src="./images/rectangle.png" alt="矩形" class="value-dot2 value-dot">
+                            </div>
+                            <div class="content-body-value-content-box">
+                                <div class="content-body-value-content">
+                                    <div class="value-content-top value-content-item">
+                                        <img src="./images/quick.png" alt="快速" class="value-content-icon">
+                                        <span class="value-content-title">优先领取</span>
+                                    </div>
+                                    <div class="value-content-body value-content-item">
+                                        <div class="value-content-body-integral-box">
+                                            <span class="value-content-body-total-integral">200 积分</span>
+                                            <img src="./images/close-c.png" alt="" class="total-integral-check">
+                                        </div>
+                                        <div class="value-content-body-time">开始于08-01 14:00</div>
+                                    </div>
+                                </div>
+
+                                <div class="content-body-value-content content-body-value-content2">
+                                    <div class="value-content-top value-content-item">
+                                        <img src="./images/quick.png" alt="快速" class="value-content-icon">
+                                        <span class="value-content-title">先到先得</span>
+                                    </div>
+                                    <div class="value-content-body">
+                                        <div class="value-content-body-integral-box2">
+                                            <span class="value-content-body-total-integral">200 积分</span>
+                                            <img src="./images/check-y.png" alt="" class="total-integral-check">
+                                        </div>
+                                        <div></div>
+                                    </div>
+                                    <div class="value-content-body-time">距离结束还有05H:59M:60S</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="content-btn-start">
+                    <div class="content-btn-num-box">
+                        <div class="rate-chart"></div>
+                        <div class="rate-tip-box">
+                            <div class="rate-tip-text">0%已领取</div>
+                            <img src="./images/refresh.png" alt="重置" class="rate-tip-refresh">
+                        </div>
+                    </div>
+                    <div class="content-btn-click">
+                        领取
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box stop-border">
+                <div class="content-head">
+
+                    <div class="content-head-left">
+                        <img src="./images/logo2.png" alt="图标" class="content-head-icon">
+                        <div class="content-head-box">
+                            <span class="content-head-title">NAORIS</span>
+                            <span class="content-head-stitle">Naoris Protocol</span>
+                        </div>
+                    </div>
+                    <div class="content-head-right stop-top">
+                        已结束
+                    </div>
+                </div>
+
+                <div class="content-body">
+                    <div class="content-body-num content-body-item">
+                        <div class="key">领取数量</div>
+                        <div class="value">500 NAORIS</div>
+                    </div>
+                    <div class="content-body-integral content-body-item">
+                        <div class="key">所需积分</div>
+                        <div class="value">15积分</div>
+                    </div>
+                    <div class="content-body-stage content-body-item">
+                        <div class="key">空投阶段</div>
+                        <div class="value"></div>
+                    </div>
+                    <div class="content-body-value-box">
+                        <div class="content-body-value">
+                            <!-- <img src="./images/rectangle.png" alt="矩形" class="value-dot"> -->
+                            <div class="content-body-value-content">
+                                <div class="value-content-top value-content-item">
+                                    <img src="./images/quick.png" alt="快速" class="value-content-icon">
+                                    <span class="value-content-title">先到先得</span>
+                                </div>
+                                <div class="value-content-body value-content-item">
+                                    <div class="value-content-body-integral-box">
+                                        <span class="value-content-body-total-integral">200 积分</span>
+                                        <!-- <img src="./images/check.png" alt="" class="total-integral-check"> -->
+                                    </div>
+                                    <div class="value-content-body-time">距离结束还有05H:59M:00S</div>
+                                </div>
+                                <!-- <div class="value-content-line value-content-item"></div> -->
+                                <!-- <div class="value-content-tip value-content-item">风险预检 ></div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-btn stop-btn">已结束</div>
+            </div>
+
+            <div class="content-box stop-border">
+                <div class="content-head">
+
+                    <div class="content-head-left">
+                        <img src="./images/logo3.png" alt="图标" class="content-head-icon">
+                        <div class="content-head-box">
+                            <span class="content-head-title">NAORIS</span>
+                            <span class="content-head-stitle">Naoris Protocol</span>
+                        </div>
+                    </div>
+                    <div class="content-head-right stop-top">
+                        已结束
+                    </div>
+                </div>
+
+                <div class="content-body">
+                    <div class="content-body-num content-body-item">
+                        <div class="key">领取数量</div>
+                        <div class="value">500 NAORIS</div>
+                    </div>
+                    <div class="content-body-integral content-body-item">
+                        <div class="key">所需积分</div>
+                        <div class="value">15积分</div>
+                    </div>
+                    <div class="content-body-stage content-body-item">
+                        <div class="key">空投阶段</div>
+                        <div class="value"></div>
+                    </div>
+                    <div class="content-body-value-box">
+                        <div class="content-body-value">
+                            <!-- <img src="./images/rectangle.png" alt="矩形" class="value-dot"> -->
+                            <div class="content-body-value-content">
+                                <div class="value-content-top value-content-item">
+                                    <img src="./images/quick.png" alt="快速" class="value-content-icon">
+                                    <span class="value-content-title">先到先得</span>
+                                </div>
+                                <div class="value-content-body value-content-item">
+                                    <div class="value-content-body-integral-box">
+                                        <span class="value-content-body-total-integral">200 积分</span>
+                                        <!-- <img src="./images/check.png" alt="" class="total-integral-check"> -->
+                                    </div>
+                                    <div class="value-content-body-time">开始于08-01 14:00</div>
+                                </div>
+                                <!-- <div class="value-content-line value-content-item"></div> -->
+                                <!-- <div class="value-content-tip value-content-item">风险预检 ></div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-btn stop-btn">已结束</div>
+            </div>
+        </div>
+    </div>
+</body>
+<!-- juqery -->
+<script src="./utils/jquery-1.8.3.js"></script>
+<!-- 下拉刷新 上滑加载 -->
+<script type="text/javascript" src="./utils/better-scroll.js"></script>
+<!-- 腾讯图形验证 -->
+<script src="https://turing.captcha.qcloud.com/TJCaptcha.js"></script>
+<script type="text/javascript">
+    window.onload = function () {
+        // 开始倒计时
+        setTime();
+        // 处理第一条等可以领取的数据样式
+        // $(".content-body-value").eq(0).css("border-bottom", "none");
+    }
+    // 倒计时
+    var second = 60, interval = null;
+    function setTime() {
+        interval = setInterval(() => {
+            let times = --second;
+            second = times < 10 ? "0" + times : times; //小于10秒补 0
+            $(".content-body-value-content2 .value-content-body-time").eq(0).text(`距离结束还有05H:59M:${second}S`);
+        }, 1000);
+        setTimeout(() => {
+            clearInterval(interval);
+            second = 60;
+        }, 60000);
+
+    }
+
+    // 打开领取弹窗
+    $(".content-btn-click").click(function () {
+        $(".get-dialog").fadeIn();
+        $(".get-dialog").css("display", "flex");
+    });
+    // 领取弹窗取消
+    $(".close").click(function () {
+        $(".get-dialog").fadeOut();
+    });
+
+    // 领取弹窗确定
+    $(".confirm").click(function () {
+        verify()
+    });
+
+    // 定义验证码触发事件
+    function verify() {
+        try {
+            // 生成一个验证码对象
+            // CaptchaAppId：登录验证码控制台，从【验证管理】页面进行查看。如果未创建过验证，请先新建验证。注意：不可使用客户端类型为小程序的CaptchaAppId，会导致数据统计错误。
+            //callback：定义的回调函数
+            var captcha = new TencentCaptcha('194463768', callback, {
+                userLanguage: 'zh-cn',
+                showFn: (ret) => {
+                    const {
+                        duration, // 验证码渲染完成的耗时(ms)
+                        sid, // 链路sid
+                    } = ret;
+                },
+            });
+            // 调用方法，显示验证码
+            captcha.show();
+        } catch (error) {
+            // 加载异常，调用验证码js加载错误处理函数
+            loadErrorCallback();
+        }
+    }
+
+    // 腾讯安全验证
+    // 定义回调函数
+    function callback(res) {
+        // 第一个参数传入回调结果，结果如下：
+        // ret         Int       验证结果，0：验证成功。2：用户主动关闭验证码。
+        // ticket      String    验证成功的票据，当且仅当 ret = 0 时 ticket 有值。
+        // CaptchaAppId       String    验证码应用ID。
+        // bizState    Any       自定义透传参数。
+        // randstr     String    本次验证的随机串，后续票据校验时需传递该参数。
+        // verifyDuration     Int   验证码校验接口耗时（ms）。
+        // actionDuration     Int   操作校验成功耗时（用户动作+校验完成）(ms)。
+        // sid     String   链路sid。
+        console.log('callback:', res);
+        // res（用户主动关闭验证码）= {ret: 2, ticket: null}
+        // res（验证成功） = {ret: 0, ticket: "String", randstr: "String"}
+        // res（请求验证码发生错误，验证码自动返回trerror_前缀的容灾票据） = {ret: 0, ticket: "String", randstr: "String",  errorCode: Number, errorMessage: "String"}
+        // 此处代码仅为验证结果的展示示例，真实业务接入，建议基于ticket和errorCode情况做不同的业务处理
+        if (res.ret === 0) {
+            // 复制结果至剪切板
+            var str = '【randstr】->【' + res.randstr + '】      【ticket】->【' + res.ticket + '】';
+            var ipt = document.createElement('input');
+            ipt.value = str;
+            document.body.appendChild(ipt);
+            ipt.select();
+            document.execCommand("Copy");
+            document.body.removeChild(ipt);
+            alert('1. 返回结果（randstr、ticket）已复制到剪切板，ctrl+v 查看。2. 打开浏览器控制台，查看完整返回结果。');
+
+            //// res.randstr和res.ticket传给后端 后端验证通过可以直接返回领取状态
+        }
+    }
+
+    // 定义验证码js加载错误处理函数
+    function loadErrorCallback() {
+        var appid = '您的CaptchaAppId';
+        // 生成容灾票据或自行做其它处理
+        var ticket = 'trerror_1001_' + appid + '_' + Math.floor(new Date().getTime() / 1000);
+        callback({
+            ret: 0,
+            randstr: '@' + Math.random().toString(36).substr(2),
+            ticket: ticket,
+            errorCode: 1001,
+            errorMessage: 'jsload_error'
+        });
+    }
+
+
+    // 下拉刷新
+    let pageNo = 1, pageSize = 10, dataList = [], isMore = true;
+    var scroll = BetterScroll.createBScroll(".wrapper", {
+        probeType: 1,
+        click: true,
+        pullUpLoad: true,
+        pullDownRefresh: {
+            threshold: 20,//触发pullingDown事件的位置
+            stop: 0//下拉回弹后停留的位置
+        }
+    });
+    //监听下拉刷新
+    scroll.on("pullingDown", pullingDownHandler);
+    //监测实时滚动
+    scroll.on("scroll", scrollHandler);
+    //上拉加载更多
+    scroll.on("pullingUp", pullingUpHandler);
+    // 监听下拉刷新
+    async function pullingDownHandler() {
+        dataList = [];
+        pageNo = 1;
+        isMore = true;
+        $(".loading").show();
+        // $(".refresh").text("查看更多");
+        await getlist();//请求数据
+        scroll.finishPullDown();//每次下拉结束后，需要执行这个操作
+        scroll.refresh();//当滚动区域的dom结构有变化时，需要执行这个操作
+    }
+
+    //上拉加载更多
+    async function pullingUpHandler() {
+        if (!isMore) {
+            $(".more").text("没有更多数据了");
+            scroll.finishPullUp();//每次上拉结束后，需要执行这个操作
+            return;
+        }
+        pageNo++;
+        await getlist();//请求数据
+        scroll.finishPullUp();//每次上拉结束后，需要执行这个操作
+        scroll.refresh();//当滚动区域的dom结构有变化时，需要执行这个操作
+    }
+    //监测实时滚动
+    function scrollHandler() {
+        // if (this.y > 20) {
+        // $('.refresh').text("松手开始加载") 
+        // };
+        // else $('.refresh').text("下拉刷新");
+    }
+
+    // 请求列表数据
+    function getlist() {
+        //返回的数据
+        let result = 2000;
+        dataList = dataList.concat(result);
+        setTimeout(() => {
+            $(".loading").hide()
+        }, 1000);
+        //判断是否已加载完
+        // if (result.length < pageSize) isMore = false;
+        //将dataList渲染到html内容中
+    }    
+</script>
+
+</html>
